@@ -1,0 +1,72 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduler Trigger / Run Now",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "tesla_stock_analyst_agent",
+        "type": "Agent",
+        "label": "Tesla Stock Analyst Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Analysis Result",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "tesla_stock_analyst_agent"
+      },
+      {
+        "source": "tesla_stock_analyst_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": {
+    "tesla_stock_analyst": {
+      "agent_id": "699d5a844a52035c3f0c9418",
+      "name": "Tesla Stock Analyst Agent",
+      "description": "Fetches current Tesla (TSLA) stock price and price change data from the web, formats a concise bullet-point analysis, and sends it to the configured email via Gmail.",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema": {
+        "current_price": "string",
+        "price_change": "string",
+        "percent_change": "string",
+        "days_high": "string",
+        "days_low": "string",
+        "volume": "string",
+        "sentiment": "string",
+        "email_sent": "string",
+        "timestamp": "string"
+      }
+    }
+  },
+  "schedules": {
+    "tesla_stock_schedule": {
+      "schedule_id": "699d5a8b399dfadeac38f3f6",
+      "agent_id": "699d5a844a52035c3f0c9418",
+      "cron_expression": "*/10 * * * *",
+      "timezone": "UTC",
+      "message": "Fetch the latest Tesla (TSLA) stock data and send an analysis email to the configured recipient.",
+      "is_active": false,
+      "max_retries": 3,
+      "retry_delay": 60
+    }
+  }
+}

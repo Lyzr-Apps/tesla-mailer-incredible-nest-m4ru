@@ -1,0 +1,30 @@
+{
+  "agent_name": "Tesla Stock Analyst Agent",
+  "agent_id": "699d5a844a52035c3f0c9418",
+  "description": "Fetches current Tesla (TSLA) stock price and price change data from the web, formats a concise bullet-point analysis, and sends it to the configured email via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "current_price": "string",
+    "price_change": "string",
+    "percent_change": "string",
+    "days_high": "string",
+    "days_low": "string",
+    "volume": "string",
+    "sentiment": "string",
+    "email_sent": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "current_price": "Current TSLA stock price",
+    "price_change": "Price change in dollars",
+    "percent_change": "Percentage change",
+    "days_high": "Day's high price",
+    "days_low": "Day's low price",
+    "volume": "Trading volume",
+    "sentiment": "Brief market sentiment",
+    "email_sent": "Whether the email was sent successfully",
+    "timestamp": "Timestamp of the analysis"
+  }
+}

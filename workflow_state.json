@@ -1,0 +1,29 @@
+{
+  "agents": {
+    "tesla_stock_analyst": {
+      "agent_id": "699d5a844a52035c3f0c9418",
+      "name": "Tesla Stock Analyst Agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "has_tools": true,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "has_schedule": true,
+      "schedule_id": "699d5a8b399dfadeac38f3f6",
+      "cron_expression": "*/10 * * * *",
+      "timezone": "UTC"
+    }
+  },
+  "schedules": {
+    "tesla_stock_schedule": {
+      "schedule_id": "699d5a8b399dfadeac38f3f6",
+      "agent_id": "699d5a844a52035c3f0c9418",
+      "cron_expression": "*/10 * * * *",
+      "timezone": "UTC",
+      "is_active": false,
+      "message": "Fetch the latest Tesla (TSLA) stock data and send an analysis email to the configured recipient."
+    }
+  },
+  "workflow": {
+    "pattern": "single_agent_with_scheduler"
+  }
+}
